@@ -279,6 +279,11 @@ UPASM语法继承自LXP32(https://lxp32.github.io/).
 	<tr>
 		<th colspan="3">编译指示符</th>
 	</tr>
+		<tr>
+		<th>@link_idx</th>
+		<th>链接顺序</th>
+		<th>新增</th>
+	</tr>
 	<tr>
 		<th>@import</th>
 		<th>导入符号</th>
@@ -895,6 +900,16 @@ r1, r2)
 	lc r0 BINARY_VAL // [23:16]写入0x44, 此时BINARY_VAL的值为0xff44ff00
 #set_bits  BINARY_VAL, 23,  16, 0x55   
 	lc r0 BINARY_VAL // [23:16]写入0x55, 此时BINARY_VAL的值为0xff55ff00
+```
+
+#### 指定链接顺序: `@link_idx`  
+- 链接时, 除了`entry`所在文件的顺序在最前面, 其余文件会按链接id从小到大进行排序.  
+- 指定链接顺序时, 使用`@link_idx`关键字后接一个数字, 最小是0, 最大是65535(0xffff).
+- 如果一个文件中出现多处`@link_idx`, 生效的是最后一个.
+- 如果不指定, 默认的链接idx是32768(0x8000).
+- 多个文件有同样的链接idx, 则链接顺序随机
+```
+@link_idx 32
 ```
 
 #### 自动导出: `@auto-export-start`, `@auto-export-end`
