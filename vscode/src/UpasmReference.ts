@@ -278,19 +278,29 @@ export class UpasmReference
 		case 4: prefix = 'w'; break;
 		}
 		let i = 0;
-		if (this.format.type == 'hex') {
+		if (this.format.step == 4) {
 			for (const c of codes) {
-				values.push({name:prefix + i, value:'0x' + padZero(c, n, 16)});
+				values.push({name:prefix + i, value:'0x' + padZero(c, n, 16) + '|' + c.toString(10) + '|' + hex2float(c).toString()});
 				i++;
 			}
 		}
-		
 		else {
-			for (const c of codes) {
-				values.push({name:prefix + i, value:c.toString(10)});
-				i++;
+			if (this.format.type == 'hex') {
+				for (const c of codes) {
+					values.push({name:prefix + i, value:'0x' + padZero(c, n, 16)});
+					i++;
+				}	
+			}		
+			else {
+				for (const c of codes) {
+					values.push({name:prefix + i, value:c.toString(10)});
+					i++;
+				}
 			}
 		}
+
+
+		
 		return values;
 	}
 }

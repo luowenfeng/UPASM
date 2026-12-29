@@ -29,7 +29,7 @@ interface IRWCommand {
 	hex_or_dec: 'hex'|'dec'|'float';
 }
 
-function hex2float_str(num:number) {
+export function hex2float_str(num:number) {
     if (num == 0) return '0';
 
 	var float = 0;
